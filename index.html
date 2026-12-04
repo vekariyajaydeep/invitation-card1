@@ -519,8 +519,8 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,9vw,42px);lin
           <div class="orn"><i></i></div>
           <div class="pday">Sunday</div>
           <div class="pdate">10 January 2027</div>
-          <div class="pline">Hasta Melap · <b>9:30 AM</b></div>
           <div class="pline">Jaan &amp; Welcome Dinner · <b>6:00 PM</b></div>
+          <div class="pline">Hasta Melap · <b>9:30 PM</b></div>
           <div class="orn"><i></i></div>
           <div class="pvenue">Avalba Farm</div>
         </div>
@@ -787,9 +787,9 @@ var MUSIC_ARTIST='Pritam';
 var FUNCTIONS=[
  {t:'Mandap Muhurat',d:'Saturday, 9 January 2027',tm:'2:00 PM',p:'Avalba Farm',hl:'Invitation by',h:'Jayaben Vekariya & Rasilaben Vekariya',ill:'kalash'},
  {t:'Sangeet',sub:'Dance Programme',d:'Saturday, 9 January 2027',tm:'8:00 PM',p:'Avalba Farm',hl:'Hosted by',h:'Dayaben Vekariya & Arunaben Vekariya',ill:'dhol'},
- {t:'Hasta Melap',sub:'Wedding Ritual',d:'Sunday, 10 January 2027',tm:'9:30 AM',p:'Avalba Farm',hl:'Hosted by',h:'Swetaben Vekariya, Nimishaben Vekariya & Rekhaben Vekariya',ill:'rings'},
  {t:'Jaan',sub:'Wedding Procession',d:'Sunday, 10 January 2027',tm:'6:00 PM',p:'Avalba Farm',hl:'Hosted by',h:'Pravinaben Vekariya & Nikitaben Vekariya',ill:'sehra'},
- {t:'Welcome Dinner',d:'Sunday, 10 January 2027',tm:'6:00 PM',p:'Avalba Farm',hl:'Hosted by',h:'Dayaben Vekariya & Manishaben Vekariya',ill:'thali'}
+ {t:'Welcome Dinner',d:'Sunday, 10 January 2027',tm:'6:00 PM',p:'Avalba Farm',hl:'Hosted by',h:'Dayaben Vekariya & Manishaben Vekariya',ill:'thali'},
+ {t:'Hasta Melap',sub:'Wedding Ritual',d:'Sunday, 10 January 2027',tm:'9:30 PM',p:'Avalba Farm',hl:'Hosted by',h:'Swetaben Vekariya, Nimishaben Vekariya & Rekhaben Vekariya',ill:'rings'}
 ];
 // Our Story photos (embedded). Edit captions; add place and year if you want them shown (leave '' to hide).
 var STORY=[
@@ -988,7 +988,7 @@ function heartsAt(el,n){var r=el.getBoundingClientRect();hearts(r.left+r.width/2
  $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&'+q({
   text:"Pulgam & Kevin's Wedding",
   dates:'20270109T140000/20270110T230000',ctz:'Asia/Kolkata',
-  details:'Mandap Muhurat 9 Jan 2:00 PM; Sangeet 9 Jan 8:00 PM; Hasta Melap 10 Jan 9:30 AM; Jaan and Welcome Dinner 10 Jan 6:00 PM. With the blessings of the Vekariya and Hirpara families.',
+  details:'Mandap Muhurat 9 Jan 2:00 PM; Sangeet 9 Jan 8:00 PM; Jaan and Welcome Dinner 10 Jan 6:00 PM; Hasta Melap 10 Jan 9:30 PM. With the blessings of the Vekariya and Hirpara families.',
   location:VENUE_QUERY
  });
 })();
@@ -1194,6 +1194,209 @@ function carousel(track,dotsEl,prev,next,onShow){
   mute.style.opacity=muted?.5:1;if(on)fade(level(),.4);
  });
 })();
+})();
+</script>
+
+
+<!-- ===== Language toggle: English ⇄ Gujarati ===== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati:wght@400;600;700&family=Hind+Vadodara:wght@400;500;600&display=swap">
+<style>
+#langbtn{position:fixed;z-index:35;top:calc(58px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));height:44px;padding:0 16px 0 12px!important;border-radius:999px;border:1.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,#7A1830,#4A0A1B 70%);color:var(--champagne);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 8px 20px rgba(57,8,21,.45);transition:transform .25s}
+#langbtn:hover{transform:scale(1.06)}
+#langbtn::before{content:"";position:absolute;inset:3px;border-radius:999px;border:1px dashed rgba(212,175,101,.7)}
+#langbtn .lg{position:relative;display:flex;align-items:center;gap:7px;line-height:1}#langbtn .lg svg{width:18px;height:18px;flex:none;color:var(--gold)}
+#langbtn .lg b{font-family:'Hind Vadodara',var(--sans);font-size:16px;font-weight:600;color:#FFF1DC}
+#langbtn .lg small{font-family:var(--sans);font-size:7.5px;letter-spacing:.14em;margin-top:3px;color:var(--gold)}
+#langtip{position:fixed;z-index:35;top:calc(110px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));padding:7px 12px;border-radius:999px;background:#FFF8ED;border:1px solid var(--gold);color:var(--maroon);font:500 13px/1.2 'Hind Vadodara',var(--sans);box-shadow:0 6px 16px rgba(57,34,31,.2);white-space:nowrap;transition:opacity .6s,transform .6s;pointer-events:none}
+#langtip.off{opacity:0;transform:translateX(8px)}
+html[lang=gu]{--display:'Noto Serif Gujarati','Cormorant Garamond',Georgia,serif;--deva:'Noto Serif Gujarati',serif;--sans:'Hind Vadodara','Poppins',system-ui,sans-serif;--hand:'Hind Vadodara','Caveat',cursive}
+html[lang=gu] body *{letter-spacing:normal!important}
+html[lang=gu] .eyebrow,html[lang=gu] .swipe-hint,html[lang=gu] .book-hint,html[lang=gu] .pull-hint,html[lang=gu] .blbl,html[lang=gu] .role{font-size:13px}
+html[lang=gu] .name{line-height:1.2}
+html[lang=gu] .quote,html[lang=gu] .cd-note{font-style:normal;line-height:1.55}
+html[lang=gu] .letter .lm,html[lang=gu] .env.open .letter .lm{font-size:15px;line-height:1.45}
+html[lang=gu] .paper p{font-size:19px;line-height:1.45}
+html[lang=gu] .cap{font-size:21px}
+html[lang=gu] .scratch-under .sd{font-size:24px}
+html[lang=gu] .card h3{font-size:25px}
+html[lang=gu] .tm,html[lang=gu] .place,html[lang=gu] .amp{font-style:normal}
+</style>
+<button id="langbtn" type="button" aria-label="ગુજરાતીમાં વાંચો (Read in Gujarati)"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><b>ગુજરાતી</b></span></button>
+<div id="langtip" class="off" aria-hidden="true">ગુજરાતીમાં વાંચો</div>
+<script>
+(function(){
+'use strict';
+var GU={
+"॥ श्री गणेशाय नमः ॥":"॥ શ્રી ગણેશાય નમઃ ॥",
+"शुभ विवाह":"શુભ વિવાહ",
+"॥ शुभ वि वा ह ॥":"॥ શુભ વિ વા હ ॥",
+"॥ शुभ विवाह ॥":"॥ શુભ વિવાહ ॥",
+"Pulgam & Kevin":"પુલગમ અને કેવિન",
+"PULGAM & KEVIN":"પુલગમ અને કેવિન",
+"Tap the book to open":"પુસ્તક ખોલવા માટે ટેપ કરો",
+"Scroll down":"નીચે સ્ક્રોલ કરો",
+"PULGAM":"પુલગમ","KEVIN":"કેવિન","Pulgam":"પુલગમ","Kevin":"કેવિન",
+"&":"અને",
+"Daughter of":"સુપુત્રી","Son of":"સુપુત્ર",
+"Mr. Ashvinbhai Laljibhai Vekariya":"શ્રી અશ્વિનભાઈ લાલજીભાઈ વેકરીયા",
+"Mrs. Nimishaben Ashvinbhai Vekariya":"શ્રીમતી નિમિષાબેન અશ્વિનભાઈ વેકરીયા",
+"Mr. Bhaveshbhai Shambhubhai Hirpara":"શ્રી ભાવેશભાઈ શંભુભાઈ હિરપરા",
+"Mrs. Bhartiben Bhaveshbhai Hirpara":"શ્રીમતી ભારતીબેન ભાવેશભાઈ હિરપરા",
+"Ashvinbhai Laljibhai Vekariya":"અશ્વિનભાઈ લાલજીભાઈ વેકરીયા",
+"Nimishaben Ashvinbhai Vekariya":"નિમિષાબેન અશ્વિનભાઈ વેકરીયા",
+"Bhaveshbhai Shambhubhai Hirpara":"ભાવેશભાઈ શંભુભાઈ હિરપરા",
+"Bhartiben Bhaveshbhai Hirpara":"ભારતીબેન ભાવેશભાઈ હિરપરા",
+"Varachha, Surat":"વરાછા, સુરત",
+"Mota Bhamodra, Savarkundla":"મોટા ભમોદ્રા, સાવરકુંડલા",
+"With the blessings of our families, we request the pleasure of your company at our wedding celebration.":"અમારા પરિવારના આશીર્વાદ સાથે, અમારા લગ્નોત્સવમાં પધારવા આપને સ્નેહભર્યું આમંત્રણ છે.",
+"Where traditions meet forever, a beautiful journey begins.":"જ્યાં પરંપરા અને સદાકાળનો સંગમ થાય છે, ત્યાંથી એક સુંદર સફર શરૂ થાય છે.",
+"We invite you to witness the beginning of our forever.":"અમારા જીવનભરના સાથની શરૂઆતના સાક્ષી બનવા આપને આમંત્રણ છે.",
+"Something beautiful is waiting":"કંઈક સુંદર આપની રાહ જોઈ રહ્યું છે",
+"A Little Surprise Awaits You":"આપના માટે એક નાનકડું સરપ્રાઇઝ",
+"Save the Date!":"તારીખ યાદ રાખજો!",
+"9 & 10 January":"૯ અને ૧૦ જાન્યુઆરી",
+"2027":"૨૦૨૭",
+"Saturday & Sunday":"શનિવાર અને રવિવાર",
+"Avalba Farm":"અવલબા ફાર્મ",
+"Scratch here to reveal our special day!":"અમારો ખાસ દિવસ જોવા માટે અહીં ઘસો!",
+"Reveal for me":"મારા માટે ખોલો",
+"Save the date. We cannot wait to see you!":"તારીખ યાદ રાખજો. આપને મળવા અમે આતુર છીએ!",
+"Pull to reveal":"ખોલવા માટે ખેંચો",
+"Our Special Day":"અમારો ખાસ દિવસ",
+"Saturday":"શનિવાર","Sunday":"રવિવાર",
+"9 January 2027":"૯ જાન્યુઆરી ૨૦૨૭","10 January 2027":"૧૦ જાન્યુઆરી ૨૦૨૭",
+"Mandap Muhurat ·":"મંડપ મુહૂર્ત ·","Sangeet ·":"સંગીત સંધ્યા ·","Hasta Melap ·":"હસ્તમેળાપ ·","Jaan & Welcome Dinner ·":"જાન અને સ્વાગત ભોજન ·",
+"2:00 PM":"બપોરે ૨:૦૦","8:00 PM":"રાત્રે ૮:૦૦","9:30 PM":"રાત્રે ૯:૩૦","6:00 PM":"સાંજે ૬:૦૦",
+"Drag the tassel down":"ફૂમતું નીચે ખેંચો",
+"Tap the tassel to roll it up":"વીંટાળવા માટે ફૂમતા પર ટેપ કરો",
+"Counting down to Mandap Muhurat":"મંડપ મુહૂર્ત સુધીની ગણતરી",
+"The Celebrations Begin":"ઉત્સવની શરૂઆત",
+"Days":"દિવસ","Hours":"કલાક","Minutes":"મિનિટ","Seconds":"સેકન્ડ",
+"The wait is almost over. A beautiful celebration awaits!":"રાહ લગભગ પૂરી થઈ. એક સુંદર ઉત્સવ આપની રાહ જોઈ રહ્યો છે!",
+"The celebrations have begun. Thank you for your blessings!":"ઉત્સવ શરૂ થઈ ગયો છે. આપના આશીર્વાદ બદલ આભાર!",
+"Add to calendar":"કેલેન્ડરમાં ઉમેરો",
+"9 January 2027 · 2:00 PM · Avalba Farm":"૯ જાન્યુઆરી ૨૦૨૭ · બપોરે ૨:૦૦ · અવલબા ફાર્મ",
+"Join us for":"આપ સહુ પધારો",
+"The Wedding Festivities":"લગ્નોત્સવના કાર્યક્રમો",
+"Swipe to explore":"જોવા માટે સ્વાઇપ કરો",
+"Mandap Muhurat":"મંડપ મુહૂર્ત","Sangeet":"સંગીત સંધ્યા","Dance Programme":"નૃત્ય કાર્યક્રમ",
+"Hasta Melap":"હસ્તમેળાપ","Wedding Ritual":"લગ્નવિધિ","Jaan":"જાન","Wedding Procession":"જાન આગમન","Welcome Dinner":"સ્વાગત ભોજન",
+"Saturday, 9 January 2027":"શનિવાર, ૯ જાન્યુઆરી ૨૦૨૭","Sunday, 10 January 2027":"રવિવાર, ૧૦ જાન્યુઆરી ૨૦૨૭",
+"Invitation by":"નિમંત્રક","Hosted by":"યજમાન",
+"Jayaben Vekariya & Rasilaben Vekariya":"જયાબેન વેકરીયા અને રસીલાબેન વેકરીયા",
+"Dayaben Vekariya & Arunaben Vekariya":"દયાબેન વેકરીયા અને અરુણાબેન વેકરીયા",
+"Swetaben Vekariya, Nimishaben Vekariya & Rekhaben Vekariya":"શ્વેતાબેન વેકરીયા, નિમિષાબેન વેકરીયા અને રેખાબેન વેકરીયા",
+"Pravinaben Vekariya & Nikitaben Vekariya":"પ્રવિણાબેન વેકરીયા અને નિકિતાબેન વેકરીયા",
+"Dayaben Vekariya & Manishaben Vekariya":"દયાબેન વેકરીયા અને મનીષાબેન વેકરીયા",
+"Our story":"અમારી કહાની",
+"Every Love Story Is Beautiful":"દરેક પ્રેમકહાની સુંદર હોય છે",
+"Swipe · tap a photo to enlarge":"સ્વાઇપ કરો · ફોટો મોટો જોવા ટેપ કરો",
+"Hand in hand":"હાથમાં હાથ","Together, always":"હંમેશા સાથે","A ring, a promise":"એક વીંટી, એક વચન",
+"Tap an envelope":"કવર પર ટેપ કરો",
+"Open a Little Piece of Our Love":"અમારા પ્રેમનો એક નાનકડો ભાગ ખોલો",
+"A Message for You":"આપના માટે એક સંદેશ","A message for you":"આપના માટે એક સંદેશ",
+"Our Favourite Memory":"અમારી સૌથી પ્રિય યાદ","Our favourite memory":"અમારી સૌથી પ્રિય યાદ",
+"A Wish for Our Future":"અમારા ભવિષ્ય માટે એક શુભેચ્છા","A wish for our future":"અમારા ભવિષ્ય માટે એક શુભેચ્છા",
+"Thank you for being a part of our story. Your love has carried us here, and we cannot wait to celebrate with you.":"અમારી કહાનીનો ભાગ બનવા બદલ આભાર. આપના પ્રેમે જ અમને અહીં સુધી પહોંચાડ્યા છે, અને આપની સાથે ઉજવણી કરવા અમે આતુર છીએ.",
+"Some memories are too precious to put in a card. Come and celebrate with us, and we will tell you the story in person.":"કેટલીક યાદો એટલી અમૂલ્ય હોય છે કે કંકોત્રીમાં સમાઈ ન શકે. અમારી સાથે ઉજવણીમાં પધારો, અમે આપને રૂબરૂ વાત કહીશું.",
+"May our home be full of laughter, our hearts full of patience, and every day feel a little like today.":"અમારું ઘર હાસ્યથી ભરેલું રહે, હૃદય ધીરજથી ભરેલું રહે, અને દરેક દિવસ આજ જેવો જ સુંદર લાગે.",
+"Two families, one celebration":"બે પરિવાર, એક ઉત્સવ",
+"With Love From Our Families":"અમારા પરિવાર તરફથી સ્નેહ સાથે",
+"रिश्ता सिर्फ़ दो लोगों का नहीं, दो परिवारों के प्यार का है":"સંબંધ માત્ર બે વ્યક્તિઓનો નહીં, બે પરિવારોના પ્રેમનો છે",
+"Bride's family":"કન્યા પક્ષ","Groom's family":"વર પક્ષ",
+"B-218 Bhagwati Krupa Soc.,":"બી-૨૧૮ ભગવતી કૃપા સોસાયટી,",
+"Kiran Chowk, Varachha, Surat":"કિરણ ચોક, વરાછા, સુરત",
+"Mota Bhamodra Gam,":"મોટા ભમોદ્રા ગામ,","Savarkundla":"સાવરકુંડલા",
+"Maternal home":"મોસાળ પક્ષ","Mosal":"મોસાળ",
+"Kantibhai Gordhanbhai Timbdiya":"કાંતિભાઈ ગોરધનભાઈ ટીંબડીયા","Parth Timbdiya":"પાર્થ ટીંબડીયા",
+"Little surprises":"નાનકડા સરપ્રાઇઝ","Bloom & Unlock":"ખીલવો અને ખોલો",
+"Tap the lotus":"કમળ પર ટેપ કરો","Tap the golden heart":"સોનેરી દિલ પર ટેપ કરો",
+"May your life together bloom like the lotus, rising beautifully through every season.":"આપનું દાંપત્યજીવન કમળની જેમ ખીલે અને દરેક ઋતુમાં સુંદર રીતે વિકસે.",
+"A blessing for Pulgam & Kevin":"પુલગમ અને કેવિન માટે આશીર્વાદ",
+"Out of all the people in the world, we found each other. Thank you for being part of the day we have waited for.":"આખી દુનિયામાંથી અમે એકબીજાને શોધી લીધા. જે દિવસની અમે રાહ જોઈ છે તેનો ભાગ બનવા બદલ આભાર.",
+"Secret message unlocked · Pulgam & Kevin":"ગુપ્ત સંદેશ ખુલ્યો · પુલગમ અને કેવિન",
+"Find your way":"રસ્તો શોધો",
+"We Can't Wait to Welcome You":"આપનું સ્વાગત કરવા અમે આતુર છીએ",
+"Surat":"સુરત",
+"All functions, 9 & 10 January 2027":"તમામ કાર્યક્રમો, ૯ અને ૧૦ જાન્યુઆરી ૨૦૨૭",
+"Avalba Farm, Surat, Gujarat":"અવલબા ફાર્મ, સુરત, ગુજરાત",
+"Get Directions":"રસ્તો જુઓ","View Map":"નકશો જુઓ","Copy address":"સરનામું કૉપિ કરો",
+"Copied ✓":"કૉપિ થયું ✓","Selected, press copy":"પસંદ થયું, કૉપિ દબાવો",
+"Family residence: B-218 Bhagwati Krupa Soc., Kiran Chowk, Varachha, Surat":"નિવાસસ્થાન: બી-૨૧૮ ભગવતી કૃપા સોસાયટી, કિરણ ચોક, વરાછા, સુરત",
+"Kindly reply":"કૃપા કરી જવાબ આપો","Will You Join Us?":"શું આપ પધારશો?",
+"Your presence is the most precious gift we could ask for. Come, celebrate love, laughter and a lifetime of togetherness with us.":"આપની હાજરી જ અમારા માટે સૌથી અમૂલ્ય ભેટ છે. પધારો, પ્રેમ, હાસ્ય અને જીવનભરના સાથની ઉજવણી અમારી સાથે કરો.",
+"Your name":"આપનું નામ","Number of guests":"મહેમાનોની સંખ્યા","Will you attend?":"શું આપ હાજર રહેશો?",
+"Yes, with joy":"હા, આનંદથી","Regretfully, no":"દિલગીર છું, નહીં",
+"Message for the couple (optional)":"દંપતી માટે સંદેશ (વૈકલ્પિક)",
+"Confirm my reply":"મારો જવાબ કન્ફર્મ કરો",
+"This page cannot store replies by itself. After you confirm, send your reply to the family on WhatsApp with the button that appears.":"આ પેજ જાતે જવાબ સાચવી શકતું નથી. કન્ફર્મ કર્યા પછી, દેખાતા બટનથી આપનો જવાબ વોટ્સએપ પર પરિવારને મોકલો.",
+"Please enter your name.":"કૃપા કરી આપનું નામ લખો.",
+"Thank you!":"આભાર!",
+"Your reply is ready. Please send it to the family:":"આપનો જવાબ તૈયાર છે. કૃપા કરી પરિવારને મોકલો:",
+"Send on WhatsApp":"વોટ્સએપ પર મોકલો","Copy reply":"જવાબ કૉપિ કરો",
+"Two Hearts, One Beautiful Journey":"બે હૃદય, એક સુંદર સફર",
+"Your presence and blessings will make our celebration even more special.":"આપની હાજરી અને આશીર્વાદ અમારા ઉત્સવને વધુ ખાસ બનાવશે.",
+"With Love,":"સ્નેહ સાથે,",
+"By the blessing of our elders":"અમારા વડીલોના આશીર્વાદથી",
+"(Laljidada & Sakarba)":"(લાલજીદાદા અને સાકરબા)",
+"Vekariya family invites you":"વેકરીયા પરિવાર આપને આમંત્રણ પાઠવે છે"
+};
+var PH={"Full name":"પૂરું નામ","Your blessings and wishes":"આપના આશીર્વાદ અને શુભેચ્છા"};
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
+var root=document.documentElement,btn=document.getElementById('langbtn'),tip=document.getElementById('langtip');
+var lang='en',touched=[];
+function norm(s){return s.replace(/\s+/g,' ').trim()}
+function skip(n){for(var p=n.parentNode;p&&p.nodeType===1;p=p.parentNode){if(SKIP[p.tagName]||p.id==='langbtn'||p.id==='langtip'||(p.classList&&p.classList.contains('amp')))return true}return false}
+function trNode(n){
+ if(n.__en!==undefined)return;
+ var k=norm(n.data);if(!k||!GU.hasOwnProperty(k)||skip(n))return;
+ var m=n.data.match(/^(\s*)[\s\S]*?(\s*)$/);
+ n.__en=n.data;n.data=m[1]+GU[k]+m[2];touched.push(n);
+}
+function trTree(el){
+ if(el.nodeType===3){trNode(el);return}
+ if(el.nodeType!==1||SKIP[el.tagName])return;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,list=[];
+ while((n=w.nextNode()))list.push(n);
+ list.forEach(trNode);
+ [el].concat(Array.prototype.slice.call(el.querySelectorAll('[placeholder]'))).forEach(function(x){
+  var p=x.getAttribute&&x.getAttribute('placeholder');
+  if(p&&PH[p]){x.__ph=p;x.setAttribute('placeholder',PH[p]);touched.push(x)}
+ });
+}
+function restore(){
+ touched.forEach(function(n){
+  if(n.nodeType===3){if(n.__en!==undefined){n.data=n.__en;delete n.__en}}
+  else if(n.__ph){n.setAttribute('placeholder',n.__ph);delete n.__ph}
+ });
+ touched=[];
+}
+var mo=new MutationObserver(function(ms){
+ if(lang!=='gu')return;
+ ms.forEach(function(m){
+  if(m.type==='characterData'){var t=m.target;if(t.__en===undefined)trNode(t)}
+  else m.addedNodes.forEach(trTree);
+ });
+});
+function ui(){
+ var gu=lang==='gu';
+ var I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';btn.innerHTML=gu?'<span class="lg">'+I+'<b style="font-family:Poppins,var(--sans)">English</b></span>':'<span class="lg">'+I+'<b>ગુજરાતી</b></span>';
+ btn.setAttribute('aria-label',gu?'Read in English (અંગ્રેજીમાં વાંચો)':'ગુજરાતીમાં વાંચો (Read in Gujarati)');
+ btn.title=gu?'Read in English':'ગુજરાતીમાં વાંચો';
+}
+function setLang(l,save){
+ if(l===lang)return;lang=l;
+ if(l==='gu'){root.setAttribute('lang','gu');trTree(document.body);mo.observe(document.body,{subtree:true,childList:true,characterData:true})}
+ else{mo.disconnect();restore();root.setAttribute('lang','en')}
+ ui();
+ if(save){try{localStorage.setItem('inviteLang',l)}catch(e){}}
+}
+var used=false;btn.addEventListener('click',function(){used=true;tip.classList.add('off');setLang(lang==='gu'?'en':'gu',true)});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');if(q==='gu'||q==='en')start=q;else if(localStorage.getItem('inviteLang')==='gu')start='gu'}catch(e){}
+root.setAttribute('lang','en');ui();
+if(start==='gu')setLang('gu',false);
+else{setTimeout(function(){if(!used)tip.classList.remove('off')},1800);setTimeout(function(){tip.classList.add('off')},7500)}
 })();
 </script>
 
